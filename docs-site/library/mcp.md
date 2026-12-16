@@ -65,6 +65,7 @@ Runs one or more chains of method calls against the live spreadsheet, submitted 
 
 - **Building a value as an argument** (a conditional-format rule, a chart), rather than as the chain's own progressing target - use a `{"__chain": [...]}` marker in place of the argument. It's resolved as its own chain first, and the result is passed in.
 - **Acting on a specific existing object** (a chart, pivot table, image already on the sheet) - a chain step can be `{"index": N}` (indexing into the array the previous step returned) instead of a method call. Charts specifically also support `{"chartId": "..."}`, which is stable across calls even if other charts are added, removed, or reordered.
+- **Border styles can't be chosen yet.** `setBorder` works, including a color, but the dotted, dashed and other styles need an Apps Script constant that `__enum` doesn't cover, so pass `null` as the style for a thin solid line.
 - **If a batch is too large, hits a restriction, or a step fails partway through**, the response reports how far it got (`nextIndex`) - retry only what's left, not the whole batch. A chain's steps are real writes as they happen, so a later step failing doesn't undo earlier ones in the same chain; check `sideEffectsApplied`/`stepIndex` in the error rather than assuming nothing happened.
 
 The full JSON Schema for `runBatch`'s input is generated directly from the tool's own definition and will be published as a standalone reference - until then, the shape above (plus `gridshell-mcp`'s own tool description, visible to any MCP client) is authoritative. For the `__chain`/`__enum` pattern and worked examples in full, call the `runBatchGuide` tool directly rather than relying on this page - it's kept in sync with the actual tool code, this page's summary might not be.
@@ -79,12 +80,16 @@ claude mcp add gridshell-sheets -- python /path/to/your/mcp_grid.py --port 3010
 
 ### Example: a custom color-coding tool for financial modeling
 
-A worked example is planned but not published yet. The design, for reference if you want to build something similar in the meantime:
+[`examples/colorcode_mcp.py`](https://github.com/gridshell-app/gridshell/blob/main/examples/colorcode_mcp.py) is a small MCP server with one tool, `colorCode`, that colors typed numbers, formulas and cross-sheet links in a range. It is an example to copy and change, not part of the installed package. Register it next to `gridshell-mcp`, with the same flags, for example for Claude Code:
 
-A naive per-cell "check the value, then color it" loop would hit the same round-trip cliff described above. Instead:
+```bash
+claude mcp add gridshell-colorcode -- python /path/to/colorcode_mcp.py --port 3010
+```
 
-1. One `runBatch` call reads the whole target range's values *and* formulas in a single round trip (`getValues()` + `getFormulas()`) - enough to classify every cell (formula vs. input, cross-sheet reference or not) without a second read.
-2. Group classified cells into contiguous A1 ranges per color, rather than one write per cell.
-3. One write call per color group, using `getRangeList([...]).setBackground(color)` - which applies to many scattered ranges in a single call.
+A naive per-cell "check the value, then color it" loop would hit the same round-trip cliff described above. Instead, the tool:
 
-Net effect: a fixed, small number of Sheets round-trips (one read, a handful of writes) regardless of how large the range is - the same principle as preferring `runBatch` over individual calls above.
+1. Reads formulas, values and current colors of the whole range in one `runBatch` call, enough to classify every cell without a second read.
+2. Groups cells of the same kind into A1 ranges.
+3. Applies all styles in one more `runBatch` call, using `getRangeList([...])`, which formats many scattered ranges at once.
+
+The number of round-trips stays small and fixed however large the range is.
