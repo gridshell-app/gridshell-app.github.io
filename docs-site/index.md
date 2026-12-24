@@ -3,12 +3,35 @@
 !!! note
     - **Add-on:** available on the [Google Workspace™ Marketplace](https://workspace.google.com/marketplace/app/gridshell/656676222795).
     - **Walkthrough:** the article [Bring your own AI agent to Google Sheets](https://medium.com/@ulasevichr/bring-your-own-ai-agent-to-google-sheets-355944b32342) on Medium, with screenshots.
+    - **Agent customization:** the article [On AI, financial modeling and the harness](https://medium.com/@ulasevichr/on-ai-financial-modeling-and-the-harness-b928d9aede9a) on Medium, with a [customized tool example](https://github.com/gridshell-app/gridshell/blob/main/examples/colorcode_mcp.py) on GitHub.
     - **Latest server release:** 1.0.0b5 ([PyPI](https://pypi.org/project/gridshell/)). To check yours, run `pip show gridshell`.
 
 ## What GridShell is
-GridShell gives you a real terminal, live-bound to an open Google Sheets™ spreadsheet, that any AI agent you already run can drive directly. GridShell doesn't run or host any AI model itself, and never sees your spreadsheet data - you bring the agent (Claude™ Code, Codex™, Antigravity™, OpenCode™, or any other CLI agent that speaks MCP, local or backed by its own vendor's API), GridShell only bridges it to the sheet. You can manipulate the sheet through structured calls, either using an [AI agent](library/mcp.md) or running [Python scripts](library/python-client.md) directly, and in contrast to "external" REST API or MCP integrations, you can also point the calls at whatever is currently selected. This way you can build a spreadsheet iteratively - try something, look at the result, and adjust - rather than relying on a one-shot script and hoping it's right.
 
-Any MCP-compatible CLI agent can drive it, including a locally-hosted one, not just a single vendor's own integration, unlike most other AI-in-Sheets add-ins: switching models here is cheap, and nothing locks you into one. At the same time, you have all the flexibility of an API/MCP integration, including [building your own tools](library/mcp.md#customizing) on top of the ones [GridShell already provides](library/mcp.md#tools) - and, unlike a fixed integration, you or the agent itself can diagnose and adjust the agent's harness (instructions, skills, tools) mid-session when something isn't working, not just retry the same fixed calls.
+GridShell gives you a real terminal, live-bound to an open Google Sheets™ spreadsheet.
+
+A terminal inside a spreadsheet may sound like an odd idea. It is also a simple way to turn the AI agent of your choice, including a self-hosted one, into an interactive spreadsheet assistant without building your own add-in from scratch.
+
+<img src="assets/gridshell-sidebar.png" width="640" style="display: block; margin: 0 auto;" alt="GridShell terminal in the Google Sheets sidebar, with an AI agent building a sales dashboard">
+
+## Why choose GridShell
+
+- **Interactive:** immediate feedback without leaving your chat window, and tool calls that can act on the current selection.
+- **Flexible:** the AI add-ins built into spreadsheets mostly let you manage skills and a few instruction settings. Some let you connect other services. With GridShell you get the flexibility of the CLI agent that you use (Claude™ Code, Codex™, Antigravity™, OpenCode™, or any other CLI agent that speaks MCP), and even more if you are building your own.
+- **Extensible:** the backend is open, so you can [add your own structured tools](library/mcp.md#customizing) on top of the ones [GridShell already provides](library/mcp.md#tools).
+- **Two ways to connect to a spreadsheet:** an agent can manipulate the sheet through structured calls, either through the [MCP relay](library/mcp.md) or the [Python client](library/python-client.md). The latter is useful for quick tooling extensions using scripts, e.g. fetching data directly to the sheet. You can also run Python scripts or commands yourself.
+- **Local or remote setup:** you can run the GridShell server locally on your laptop or on a remote machine. When deployed remotely, no local installation of Python and a CLI agent is needed. See the [deployment options](library/server.md#three-ways-to-run-the-server).
+- **No AI vendor lock-in:** any CLI agent and any model, including a local one. GridShell doesn't run or host a model.
+
+<img src="assets/gridshell-tools.png" width="640" style="display: block; margin: 0 auto;" alt="GridShell tool calls in a spreadsheet">
+
+## Who it's for
+
+GridShell is for those who are not satisfied with the harness customization options and model selection offered by the existing AI add-ins, and who would like to deploy their own customized AI assistant in a spreadsheet. It is also a quick way to test an assistant idea on a real spreadsheet before building a specialized add-in.
+
+To work with GridShell you should be comfortable with the terminal and CLI agents. When deployed locally, you will also need local Python and CLI agent installations.
+
+GridShell is intended for human-in-the-loop workflows inside a spreadsheet. For fully automated workflows across multiple apps, external REST API or MCP integrations are a better choice.
 
 ## How the pieces fit together
 
