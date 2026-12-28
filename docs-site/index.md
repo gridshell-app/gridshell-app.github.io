@@ -4,7 +4,7 @@
     - **Add-on:** available on the [Google Workspace™ Marketplace](https://workspace.google.com/marketplace/app/gridshell/656676222795).
     - **Walkthrough:** the article [Bring your own AI agent to Google Sheets](https://medium.com/@ulasevichr/bring-your-own-ai-agent-to-google-sheets-355944b32342) on Medium, with screenshots.
     - **Agent customization:** the article [On AI, financial modeling and the harness](https://medium.com/@ulasevichr/on-ai-financial-modeling-and-the-harness-b928d9aede9a) on Medium, with a [customized tool example](https://github.com/gridshell-app/gridshell/blob/main/examples/colorcode_mcp.py) on GitHub.
-    - **Latest server release:** 1.0.0b5 ([PyPI](https://pypi.org/project/gridshell/)). To check yours, run `pip show gridshell`.
+    - **Latest server release:** 1.0.0 ([PyPI](https://pypi.org/project/gridshell/)). To check yours, run `pip show gridshell`.
 
 ## What GridShell is
 

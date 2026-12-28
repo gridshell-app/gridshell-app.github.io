@@ -32,6 +32,7 @@ You should see:
 
 ```
 Auth token copied to clipboard.
+GridShell server 1.0.0
 Terminal server (Python) running at ws://localhost:3012
   Sheets sidebar Server address: localhost:3012  (paste the auth token into the Auth token field - see above for how to retrieve it, or run `gridshell-server --copy-token`)
   /terminal  xterm.js I/O
