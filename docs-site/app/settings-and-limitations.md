@@ -42,6 +42,19 @@ A separate, plain technical ceiling applies regardless of tier: **at most 500 op
 
 If GridShell rejects a call for one of these reasons, it tells you which one and why - this isn't a silent failure.
 
+## Files from Google Drive
+
+An agent in the shell sees the files on the machine where the server runs. It cannot read your Google Drive, so a file someone shares with you there is not visible to it until it reaches that machine. Access to other spreadsheets is on the [roadmap](../roadmap.md); other file types are not. These are the common ways to bridge the gap:
+
+- **Download by hand.** In Drive, download the file and put it in the folder the agent works in (or upload it to the remote machine). Simple, and fine for occasional updates.
+- **Drive for desktop** (Google's sync app, for a local server). It keeps a Drive folder on your disk, and ordinary files such as Excel, CSV or PDF show up as normal files. Set the folder to be mirrored, or mark the files as available offline, so that they are really on disk.
+- **rclone** (for a remote server, or any machine without Drive for desktop). It copies or syncs a Drive folder to local disk from the command line, and runs on Linux, macOS and Windows. See the [rclone documentation](https://rclone.org/drive/) for setup.
+- **A Drive connector in your AI agent.** Some agents can connect to Drive themselves, for example through an MCP server. This sits beside GridShell and works only as well as the connector does.
+
+Native Google files (a Google Sheet, Doc or Slides deck) are not ordinary files. A sync tool shows them as small link files with no content, so export them first (File > Download in Drive) or use a tool that converts them while copying, such as rclone with its export format option.
+
+Which route suits you depends on what the file is and who updates it. An agent can only read the file types its own tools support, which is up to the agent and not to GridShell.
+
 ## URL Guard
 
 On by default. Blocks any formula call containing `IMPORTDATA`, `IMPORTXML`, `IMPORTHTML`, `IMPORTFEED`, `IMAGE`, `IMPORTRANGE`, or `HYPERLINK` - every one of them takes an arbitrary URL as an argument, which is exactly what URL Guard exists to limit: what an agent-written formula can silently fetch from or link to without you seeing it. (A few other built-in functions, like `GOOGLEFINANCE`, also reach outside the spreadsheet - these aren't blocked, since none of them take an arbitrary URL the way the functions above do.) This check applies to the formula text an agent writes directly *and* to a value it reads from the sheet and then writes elsewhere - copying a range whose formulas contain a guarded function is blocked the same way writing that formula directly would be. This is a **security** boundary, unrelated to the Pro-tier list above - it isn't something a paid tier removes.
